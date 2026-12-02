@@ -47,6 +47,8 @@ main {
     width: fit-content;
     background-color: #00000040;
     border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     transition: background-color 0.1s ease;
@@ -130,6 +132,9 @@ main {
     align-items: center;
     padding: 1rem 1.5rem;
     text-shadow: 0 0 10px #616161;
+    background-color: #00000030;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-radius: 8px;
@@ -199,9 +204,10 @@ main {
 
 .uppercenter {
     width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    grid-template-rows: 15% auto 1fr;
+    justify-items: center;
+    align-items: start;
 }
 
 .date-and-time {
@@ -214,6 +220,7 @@ main {
     cursor: default;
     transition: 0.3s ease;
     padding: 0;
+    grid-row: 2;
 }
 
 .lowercenter {
@@ -237,27 +244,90 @@ main {
 .quit-card {
     width: min(100%, 560px);
     margin: auto;
-    padding: 1.25rem 1.75rem;
+    padding: 1.35rem 1.75rem 1.2rem;
     text-align: center;
     font-size: 0.95rem;
     font-weight: 400;
     line-height: 1.5;
     text-shadow: 0 0 10px #2d2d2d;
-    border-top: #E0CA3C solid 5px;
     background-color: #00000030;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
+}
+
+.quit-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    color: #E0CA3C;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+}
+
+.quit-heading i {
+    font-size: 0.9rem;
+}
+
+.quit-heading h2 {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 .quit-days {
-    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 0.7rem 0 0.9rem;
+    font-weight: 400;
+}
+
+.quit-days-count {
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    font-weight: 300;
+    letter-spacing: -0.07em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.quit-days-label {
+    font-size: 0.95rem;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.quit-divider {
+    width: min(100%, 440px);
+    height: 2px;
+    margin: 0 auto 0.95rem;
+    background: #E0CA3C;
+    border-radius: 2px;
+}
+
+.quit-milestone {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.quit-kicker {
+    color: #E0CA3C;
+    font-size: 0.65rem;
     font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.95;
 }
 
 .quit-timing {
-    margin: 0.35rem 0;
+    margin: 0.15rem 0 0.3rem;
     font-size: 1.15rem;
+    font-weight: 500;
     line-height: 1.3;
 }
 
@@ -272,8 +342,12 @@ main {
     opacity: 0.8;
 }
 
+.quit-card-empty .quit-message {
+    margin-top: 0.8rem;
+}
+
 .current-time {
-    font-size: 5rem;
+    font-size: 7rem;
 }
 
 /* Footer */
@@ -557,5 +631,17 @@ input[type="password"] {
 
     .quit-card {
         padding: 1rem 1.25rem;
+    }
+
+    .quit-days {
+        gap: 0.4rem;
+    }
+
+    .quit-days-count {
+        font-size: clamp(2.7rem, 16vw, 3.8rem);
+    }
+
+    .quit-days-label {
+        font-size: 0.85rem;
     }
 }

@@ -17,6 +17,7 @@ function getUnsplashAPIKey() {
 
 let backGroundUrl = ``
 let backgroundAuthorString = ''
+const localBackgroundManifestUrl = './images/backgrounds/manifest.json'
 
 //////////////////////set background of Body////////////////////////
 async function setBackGround() {
@@ -25,10 +26,49 @@ async function setBackGround() {
         document.body.style.backgroundImage = `url('${backGroundUrl}')`
         document.getElementById('author').innerHTML = backgroundAuthorString
     } catch (error) {
-        console.warn('Could not load an Unsplash background.', error)
-        document.body.style.backgroundImage = 'linear-gradient(135deg, #16324f, #2f6690, #3a7d8c)'
-        document.getElementById('author').textContent = 'Add API keys in settings to enable live backgrounds.'
+        console.warn('Could not load an Unsplash background; trying a local background.', error)
+        try {
+            const localBackground = await getRandomLocalBackground()
+            backGroundUrl = localBackground.url
+            document.body.style.backgroundImage = `url('${backGroundUrl}')`
+            document.getElementById('author').textContent = formatLocalBackgroundDetails(localBackground)
+        } catch (localError) {
+            console.warn('Could not load a local background.', localError)
+            document.body.style.backgroundImage = 'linear-gradient(135deg, #16324f, #2f6690, #3a7d8c)'
+            document.getElementById('author').textContent = 'Add local photos in images/backgrounds or an API key in settings.'
+        }
     }
+}
+
+async function getRandomLocalBackground() {
+    const response = await fetch(localBackgroundManifestUrl)
+    if (!response.ok) throw new Error(`Could not read local background manifest (${response.status}).`)
+
+    const backgrounds = await response.json()
+    if (!Array.isArray(backgrounds) || backgrounds.length === 0) {
+        throw new Error('No local backgrounds are listed in the manifest.')
+    }
+
+    const background = backgrounds[Math.floor(Math.random() * backgrounds.length)]
+    if (!background || typeof background.file !== 'string' || background.file.includes('/') || background.file.includes('\\')) {
+        throw new Error('The local background manifest contains an invalid filename.')
+    }
+    return {
+        ...background,
+        url: `./images/backgrounds/${encodeURIComponent(background.file)}`
+    }
+}
+
+function formatLocalBackgroundDetails(background) {
+    const details = [background.location]
+    if (background.date) {
+        const date = new Date(`${background.date}T00:00:00`)
+        details.push(Number.isNaN(date.getTime()) ? background.date : new Intl.DateTimeFormat(undefined, {
+            day: 'numeric', month: 'short', year: 'numeric'
+        }).format(date))
+    }
+    if (background.photographer) details.push(`Photo by ${background.photographer}`)
+    return details.filter(Boolean).join(' · ') || 'Local background'
 }
 
 

@@ -23,7 +23,12 @@ function renderSmokeFreeMessage() {
     const days = getDaysSmokeFree(localStorage.getItem('quit-date'))
 
     if (days === null) {
-        container.innerHTML = '<article class="quit-card"><p class="quit-message">Add your quit date in settings to see your smoke-free timeline.</p></article>'
+        container.innerHTML = `
+            <article class="quit-card quit-card-empty">
+                <div class="quit-heading"><i class="fa-solid fa-leaf" aria-hidden="true"></i><h2>Smoke free</h2></div>
+                <p class="quit-message">Add your quit date in settings to see your smoke-free progress.</p>
+            </article>
+        `
         return
     }
 
@@ -34,10 +39,18 @@ function renderSmokeFreeMessage() {
 
     container.innerHTML = `
         <article class="quit-card">
-            <div class="quit-days">${days} smoke-free ${dayLabel}</div>
-            <h2 class="quit-timing">${milestone.timing}</h2>
-            <p class="quit-message">${milestone.text}</p>
-            <a class="quit-source" href="${milestone.url}" target="_blank" rel="noopener">Source: ${milestone.source}</a>
+            <div class="quit-heading"><i class="fa-solid fa-smoking" aria-hidden="true"></i><h2>Smoke free</h2></div>
+            <div class="quit-days" aria-label="${days} smoke-free ${dayLabel}">
+                <span class="quit-days-count">${days}</span>
+                <span class="quit-days-label">${dayLabel} smoke-free</span>
+            </div>
+            <div class="quit-divider" aria-hidden="true"></div>
+            <div class="quit-milestone">
+                <span class="quit-kicker"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Your body is recovering</span>
+                <h3 class="quit-timing">${milestone.timing}</h3>
+                <p class="quit-message">${milestone.text}</p>
+                <a class="quit-source" href="${milestone.url}" target="_blank" rel="noopener">Source: ${milestone.source}</a>
+            </div>
         </article>
     `
 }
