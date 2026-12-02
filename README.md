@@ -31,6 +31,29 @@ Like I already mentioned, this dashboard app is the final assignment in the APIs
 
 ## Requirements
 
+### Installing the unpacked extension
+
+Clone this repository, then load the repository folder in Chrome from
+`chrome://extensions` with Developer mode enabled. The dashboard can now start
+without any machine-specific files. Clock, settings, and the Info panel remain
+available even when optional API services are not configured.
+
+Unsplash backgrounds and OpenWeather weather require personal API keys. For
+those features, create `data/data.js` with the following exports and fill in the
+keys you obtained from the providers:
+
+```js
+export const unSplashAPI = "your-unsplash-key"
+export const openWeatherAPI = "your-openweather-key"
+export const aCweatherAPI = "your-accuweather-key"
+```
+
+This file is intentionally excluded from Git so private keys are not committed.
+It is not generated automatically; create it locally on each computer where you
+want to use those API-backed features. Without it, the dashboard uses a plain
+background and reports that weather is unavailable. CoinGecko data is fetched
+separately and does not use this file.
+
 Here are some of the subjects we discussed in the chapter
 <p align="center">
 <img alt="topics discussed" src="https://raw.githubusercontent.com/MrFranksJr/MrFranksJr/main/assets/personal-dashboard/recap.png">

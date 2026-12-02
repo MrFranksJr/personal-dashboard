@@ -1,4 +1,14 @@
-import {aCweatherAPI, openWeatherAPI} from "./data.js"
+// Keep API credentials local. Their absence should not prevent the module graph
+// (and therefore the settings/info UI) from loading on a fresh checkout.
+let aCweatherAPI = ''
+let openWeatherAPI = ''
+try {
+  ({ aCweatherAPI = '', openWeatherAPI = '' } = await import('./data.js'))
+} catch (error) {
+  if (error?.code !== 'ERR_MODULE_NOT_FOUND' && error?.name !== 'TypeError') {
+    console.warn('Weather API configuration is unavailable.', error)
+  }
+}
 
 export { geoSuccess, geoError, locationOptions, fetchWeather, weatherCityId, loadCachedWeather }
 
@@ -29,6 +39,11 @@ async function fetchWeather(pos, isCached = false) {
   
   const unitsItem = localStorage.getItem('units')
   const units = unitsItem ? JSON.parse(unitsItem) : 'metric'
+
+  if (!openWeatherAPI) {
+    showWeatherUnavailable('Weather API key is not configured.')
+    return
+  }
   
   try {
     const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&units=${units}&appid=${openWeatherAPI}`)
@@ -48,7 +63,18 @@ async function fetchWeather(pos, isCached = false) {
     }
   } catch (error) {
     console.error('Error fetching weather:', error)
+    showWeatherUnavailable('Weather unavailable right now.')
   }
+}
+
+function showWeatherUnavailable(message) {
+  const weatherDiv = document.getElementById('weather-div')
+  if (!weatherDiv) return
+  weatherDiv.innerHTML = `
+    <p class='weather-location'></p>
+    <div class='image-temps'><img class='weather-img-none' src='/images/no-location.svg' alt='weather unavailable'><p class='temp-text'></p></div>
+    <p class='weather-description'>${message}</p>
+  `
 }
 
 ////////////////////////locationKEY + ACCUWEATHER //////////////////////////
