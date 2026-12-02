@@ -110,8 +110,34 @@
                         <option value="imperial">Imperial</option>
                     </select>
                 </div>
+                <div class="option api-key-settings">
+                    <span>API keys</span>
+                    <p>Manage the keys used for backgrounds and weather.</p>
+                    <button type="button" id="manage-api-keys">Manage API keys</button>
+                </div>
             </div>
             <button id="save-setting-btn" class="save-setting-btn">Save settings</button>
+        </div>
+        <div class="options-modal api-setup-modal" id="api-setup-modal" role="dialog" aria-labelledby="api-setup-title" aria-modal="true">
+            <div class="upper-options">
+                <h2 id="api-setup-title">Set up your dashboard</h2>
+                <p>These optional keys enable Unsplash backgrounds and local weather. You can add them now or continue without them.</p>
+                <div class="option">
+                    <label for="unsplash-api-key">Unsplash access key</label>
+                    <input type="password" id="unsplash-api-key" autocomplete="off" placeholder="Paste your Unsplash key">
+                    <a href="https://unsplash.com/developers" target="_blank" rel="noopener">Get an Unsplash key</a>
+                </div>
+                <div class="option">
+                    <label for="openweather-api-key">OpenWeather API key</label>
+                    <input type="password" id="openweather-api-key" autocomplete="off" placeholder="Paste your OpenWeather key">
+                    <a href="https://openweathermap.org/api" target="_blank" rel="noopener">Get an OpenWeather key</a>
+                </div>
+                <p class="api-key-note">Keys are saved in this browser profile and are not sent anywhere except their provider.</p>
+            </div>
+            <div class="api-setup-actions">
+                <button type="button" id="save-api-keys">Save keys</button>
+                <button type="button" id="skip-api-setup">Continue without keys</button>
+            </div>
         </div>
         <div class="settings-saved" id="settings-saved">
             <p>Your settings have been saved!</p>

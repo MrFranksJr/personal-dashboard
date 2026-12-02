@@ -38,21 +38,16 @@ Clone this repository, then load the repository folder in Chrome from
 without any machine-specific files. Clock, settings, and the Info panel remain
 available even when optional API services are not configured.
 
-Unsplash backgrounds and OpenWeather weather require personal API keys. For
-those features, create `data/data.js` with the following exports and fill in the
-keys you obtained from the providers:
+Unsplash backgrounds and OpenWeather weather require personal API keys. On
+first launch, the dashboard offers to enter them in a setup dialog. You can
+continue without keys and add them later from **Settings → Manage API keys**.
+Keys are saved in that browser profile's local storage; they are not committed
+to the repository. Without them, the dashboard still works with a plain
+background and a weather-unavailable message. CoinGecko data is fetched
+separately and does not need a key.
 
-```js
-export const unSplashAPI = "your-unsplash-key"
-export const openWeatherAPI = "your-openweather-key"
-export const aCweatherAPI = "your-accuweather-key"
-```
-
-This file is intentionally excluded from Git so private keys are not committed.
-It is not generated automatically; create it locally on each computer where you
-want to use those API-backed features. Without it, the dashboard uses a plain
-background and reports that weather is unavailable. CoinGecko data is fetched
-separately and does not use this file.
+Existing installs can continue using the older, machine-local `data/data.js`
+file, which remains excluded from Git. New installs do not need to create it.
 
 Here are some of the subjects we discussed in the chapter
 <p align="center">

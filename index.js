@@ -1,13 +1,14 @@
 import {getFullDate, getTime, hideShowInfoModal, hideShowOptionsModal} from "./data/utils.js"
-import {setBackGround} from "./data/backgroundfetch.js"
+import {setBackGround, setUnsplashAPIKey, getUnsplashAPIKey, hasUnsplashAPIKey} from "./data/backgroundfetch.js"
 import {fetchCrypto, getCoinList} from "./data/cryptofetch.js"
-import {fetchWeather, geoError, locationOptions, weatherCityId} from "./data/weatherfetch.js"
+import {fetchWeather, geoError, locationOptions, weatherCityId, setOpenWeatherAPIKey, getOpenWeatherAPIKey, hasOpenWeatherAPIKey} from "./data/weatherfetch.js"
 import {renderSmokeFreeMessage} from "./data/smoking.js"
 import {setupMemory} from "./data/setupmemory.js"
 
 const weatherDiv = document.getElementById('weather-div')
 const infoModal = document.getElementById('info-modal')
 const optionsModal = document.getElementById('options-modal')
+const apiSetupModal = document.getElementById('api-setup-modal')
 
 // Initialize app
 async function init() {
@@ -17,6 +18,9 @@ async function init() {
     setupMemory()
     renderSmokeFreeMessage()
     setBackGround()
+    if (!localStorage.getItem('api-setup-dismissed') && !(hasUnsplashAPIKey() && hasOpenWeatherAPIKey())) {
+        openApiSetup()
+    }
     
     setTimeout(() => {
         document.getElementById('crypto-div').style.backgroundColor = '#00000040'
@@ -46,6 +50,16 @@ document.addEventListener('click', e => {
         hideShowOptionsModal('close')
     } else if (id === 'save-setting-btn') {
         handleSaveSettings()
+    } else if (id === 'manage-api-keys') {
+        document.getElementById('unsplash-api-key').value = getUnsplashAPIKey()
+        document.getElementById('openweather-api-key').value = getOpenWeatherAPIKey()
+        optionsModal.classList.remove('show-modal')
+        openApiSetup()
+    } else if (id === 'save-api-keys') {
+        saveApiKeys()
+    } else if (id === 'skip-api-setup') {
+        localStorage.setItem('api-setup-dismissed', 'true')
+        closeApiSetup()
     } else if (showingInfo && !infoModal.contains(target)) {
         hideShowInfoModal()
     }
@@ -58,6 +72,9 @@ document.addEventListener('keydown', e => {
         hideShowInfoModal()
     } else if (optionsModal.classList.contains('show-modal')) {
         hideShowOptionsModal('close')
+    } else if (apiSetupModal.classList.contains('show-modal')) {
+        localStorage.setItem('api-setup-dismissed', 'true')
+        closeApiSetup()
     }
 })
 
@@ -84,6 +101,29 @@ function handleSaveSettings() {
     savedMsg.style.transform = 'translateY(0px)'
     setTimeout(() => savedMsg.style.transform = 'translateY(10px)', 2000)
     setTimeout(() => savedMsg.style.transform = 'translateY(-150px)', 2200)
+}
+
+function openApiSetup() {
+    document.getElementById('unsplash-api-key').value = getUnsplashAPIKey()
+    document.getElementById('openweather-api-key').value = getOpenWeatherAPIKey()
+    apiSetupModal.classList.add('show-modal')
+    document.getElementById('bigdiv').classList.add('blurred')
+    document.body.classList.add('body-blurred')
+}
+
+function closeApiSetup() {
+    apiSetupModal.classList.remove('show-modal')
+    document.getElementById('bigdiv').classList.remove('blurred')
+    document.body.classList.remove('body-blurred')
+}
+
+function saveApiKeys() {
+    setUnsplashAPIKey(document.getElementById('unsplash-api-key').value)
+    setOpenWeatherAPIKey(document.getElementById('openweather-api-key').value)
+    localStorage.setItem('api-setup-dismissed', 'true')
+    closeApiSetup()
+    setBackGround()
+    navigator.geolocation.getCurrentPosition(fetchWeather, geoError, locationOptions)
 }
 
 init()

@@ -10,7 +10,22 @@ try {
   }
 }
 
-export { geoSuccess, geoError, locationOptions, fetchWeather, weatherCityId, loadCachedWeather }
+export { geoSuccess, geoError, locationOptions, fetchWeather, weatherCityId, loadCachedWeather, setOpenWeatherAPIKey, getOpenWeatherAPIKey, hasOpenWeatherAPIKey }
+
+openWeatherAPI = localStorage.getItem('openweather-api-key') ?? openWeatherAPI
+
+function setOpenWeatherAPIKey(value) {
+  openWeatherAPI = value.trim()
+  localStorage.setItem('openweather-api-key', openWeatherAPI)
+}
+
+function hasOpenWeatherAPIKey() {
+  return Boolean(openWeatherAPI)
+}
+
+function getOpenWeatherAPIKey() {
+  return openWeatherAPI
+}
 
 let weatherCityId = ''
 
