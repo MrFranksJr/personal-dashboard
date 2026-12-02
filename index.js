@@ -2,7 +2,7 @@ import {getFullDate, getTime, hideShowInfoModal, hideShowOptionsModal} from "./d
 import {setBackGround} from "./data/backgroundfetch.js"
 import {fetchCrypto, getCoinList} from "./data/cryptofetch.js"
 import {fetchWeather, geoError, locationOptions, weatherCityId} from "./data/weatherfetch.js"
-import {fetchTrumpQuote} from "./data/trumpquote.js"
+import {renderSmokeFreeMessage} from "./data/smoking.js"
 import {setupMemory} from "./data/setupmemory.js"
 
 const weatherDiv = document.getElementById('weather-div')
@@ -15,7 +15,7 @@ async function init() {
     getTime()
     document.getElementById('current-date').textContent = getFullDate()
     setupMemory()
-    fetchTrumpQuote()
+    renderSmokeFreeMessage()
     setBackGround()
     
     setTimeout(() => {
@@ -71,8 +71,10 @@ function handleSaveSettings() {
     Object.entries(settings).forEach(([key, value]) => {
         localStorage.setItem(key, JSON.stringify(value))
     })
+    localStorage.setItem('quit-date', document.getElementById('quit-date').value)
 
     fetchCrypto(JSON.parse(localStorage.getItem('crypto-assets')), JSON.parse(localStorage.getItem('vs_currency')))
+    renderSmokeFreeMessage()
     navigator.geolocation.getCurrentPosition(fetchWeather, geoError, locationOptions)
     
     // Explicitly update cache timestamp when user saves settings to ensure fresh data

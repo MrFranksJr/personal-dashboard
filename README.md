@@ -93,19 +93,9 @@ When a user clicks the graphic, they also get taken to a page with a more detail
 This was an incredibly interesting part of the journey and I'm so glad I took the time to finish this feature the right way! (IMO)
 
 
-### An inspiring quote
+### Smoke-free health timeline
 
-Just to cram some more APIs into the page, one idea I had was to add a 'daily' quote kinda thing on the front of the page. I looked at the various options out there, and since I discovered that Trump was running for president again, I wondered if there was any API out there that collected Trump's best work out there.
-Queue: Tronald Dump API. This API collected Trump's worst(/best?) tweets out there and collected them. I thought this would be the funniest option, so I went for that. I've gotta say, I'm really enjoying my Trump tweets!
-
-#### Update: January 2025
-
-I have spotted the fact that Tronald Dump seemed unreachable for a while now and quickly implemented a new api connection to [WhatDoesTrumpThink.com](https://whatdoestrumpthink.com/).
-Functionally, nothing really changed. But go give these guys a visit, they're able to generate some funny, personalized, quotes.
-API reference can be found [here](https://whatdoestrumpthink.com/api-docs/index.html).
-<p align="center">
-<img alt="The openweather api" src="https://raw.githubusercontent.com/MrFranksJr/MrFranksJr/main/assets/personal-dashboard/donald.png">
-</p>
+The center card shows smoke-free progress and a randomly selected health milestone from the user's current stage of recovery. The quit date is stored locally and can be entered in Dashboard options. Health milestones are credited to the CDC and NHS in the Info panel and linked from the card.
 
 ## Stretch goals and extra's
 

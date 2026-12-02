@@ -8,7 +8,7 @@
         <link rel="stylesheet" href="index.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
         <link rel="icon" type="image/png" sizes="64x64" href="/images/icons/favicon.png">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,8 +30,7 @@
                         </div>
                     </div>
                     <div id="lowercenter" class="lowercenter">
-                        <img class="weather-img" src="/images/rippleLoad.svg" alt="loading-animation"><br>
-                        Loading Trump Quote...
+                        <article class="quit-card"><p class="quit-message">Add your quit date in settings to see your smoke-free timeline.</p></article>
                     </div>
                 </div>
                 <div class="right-mid">
@@ -70,8 +69,7 @@
                 <p>Powered by <a href="https://openweathermap.org/" target="_blank">OpenWeather</a></p>
             </div>
             <div class="credit-logo">
-                <img src="/images/whatdoestrumpthink.png" alt="whatdoestrumpthink logo">
-                <p>Powered by <a href="https://whatdoestrumpthink.com/api-docs/index.html" target="_blank">What Does Trump Think?</a></p>
+                <p>Quit-smoking health milestones: <a href="https://www.cdc.gov/tobacco/about/benefits-of-quitting.html" target="_blank" rel="noopener">CDC</a> and <a href="https://www.nhs.uk/better-health/quit-smoking/" target="_blank" rel="noopener">NHS</a></p>
             </div>
             <div class="credit-logo">
                 <img src="/images/DevProfilePic.jpg" alt="photo of Franky" class="devpic">
@@ -100,6 +98,10 @@
                         <option value="usd">US Dollar (USD)</option>
                         <option value="jpy">Japanese Yen (JPY)</option>
                     </select>
+                </div>
+                <div class="option">
+                    <label for="quit-date">Your smoke-free start date (last cigarette):</label>
+                    <input type="date" id="quit-date" name="quit-date">
                 </div>
                 <div class="option">
                     <label for="measurement-list">Units:</label>
