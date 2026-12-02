@@ -46,9 +46,6 @@ to the repository. Without them, the dashboard still works with a plain
 background and a weather-unavailable message. CoinGecko data is fetched
 separately and does not need a key.
 
-Existing installs can continue using the older, machine-local `data/data.js`
-file, which remains excluded from Git. New installs do not need to create it.
-
 Here are some of the subjects we discussed in the chapter
 <p align="center">
 <img alt="topics discussed" src="https://raw.githubusercontent.com/MrFranksJr/MrFranksJr/main/assets/personal-dashboard/recap.png">

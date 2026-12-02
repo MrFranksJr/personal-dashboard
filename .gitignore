@@ -7,7 +7,6 @@ images/.DS_Store
 learning-journal.code-workspace
 DESIGNs
 manifest
-data/data.js
 .env
 .DS_Store
 .idea

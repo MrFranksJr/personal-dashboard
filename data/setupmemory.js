@@ -39,7 +39,3 @@ function setupMemory() {
          localStorage.setItem('has-preferences', JSON.stringify('true'))
     }
 }
-
-//ACCUWEATHER
-/* navigator.geolocation.watchPosition(geoSuccess, geoError, locationOptions) */
-//OPENWEATHER

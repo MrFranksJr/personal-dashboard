@@ -1,18 +1,6 @@
-// Keep API credentials local. Their absence should not prevent the module graph
-// (and therefore the settings/info UI) from loading on a fresh checkout.
-let aCweatherAPI = ''
-let openWeatherAPI = ''
-try {
-  ({ aCweatherAPI = '', openWeatherAPI = '' } = await import('./data.js'))
-} catch (error) {
-  if (error?.code !== 'ERR_MODULE_NOT_FOUND' && error?.name !== 'TypeError') {
-    console.warn('Weather API configuration is unavailable.', error)
-  }
-}
+let openWeatherAPI = localStorage.getItem('openweather-api-key') || ''
 
-export { geoSuccess, geoError, locationOptions, fetchWeather, weatherCityId, loadCachedWeather, setOpenWeatherAPIKey, getOpenWeatherAPIKey, hasOpenWeatherAPIKey }
-
-openWeatherAPI = localStorage.getItem('openweather-api-key') ?? openWeatherAPI
+export { geoError, locationOptions, fetchWeather, weatherCityId, loadCachedWeather, setOpenWeatherAPIKey, getOpenWeatherAPIKey, hasOpenWeatherAPIKey }
 
 function setOpenWeatherAPIKey(value) {
   openWeatherAPI = value.trim()
@@ -92,38 +80,6 @@ function showWeatherUnavailable(message) {
   `
 }
 
-////////////////////////locationKEY + ACCUWEATHER //////////////////////////
-async function geoSuccess(pos) {
-  try {
-    const fetchedLocationJson = await fetch(`https://dataservice.accuweather.com/locations/v1/cities/geoposition/search?apikey=${aCweatherAPI}&q=${pos.coords.latitude},${pos.coords.longitude}`)
-    const fetchedLocationData = await fetchedLocationJson.json()
-
-    const filteredData = {
-      locationKey: fetchedLocationData.ParentCity.Key,
-      locationName: fetchedLocationData.ParentCity.LocalizedName,
-      countryName: fetchedLocationData.Country.LocalizedName,
-      countryId: fetchedLocationData.Country.ID
-    }
-
-    const fetchedWeatherJson = await fetch(`https://dataservice.accuweather.com/currentconditions/v1/${filteredData.locationKey}?apikey=${aCweatherAPI}`)
-    const fetchedWeatherData = await fetchedWeatherJson.json()
-
-    const weatherDiv = document.getElementById('weather-div')
-    if (weatherDiv) {
-      weatherDiv.innerHTML = `
-          <p class='weather-location'>${filteredData.locationName}, ${filteredData.countryId}</p>
-          <div class='image-temps'>
-            <img src='/images/${fetchedWeatherData[0].WeatherIcon}-s.png' alt='weather icon'>
-            <p class='temp-text'>${Math.round(fetchedWeatherData[0].Temperature.Metric.Value)}°</p>
-          </div>
-          <p class='weather-description'>${fetchedWeatherData[0].WeatherText}</p>
-          `
-    }
-  } catch (error) {
-    console.error('Error fetching AccuWeather:', error)
-  }
-}
-  
 async function geoError(err) {
     console.error(`ERROR (${err.code}): ${err.message}`)
     const weatherDiv = document.getElementById('weather-div')

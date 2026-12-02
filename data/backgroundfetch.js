@@ -1,16 +1,6 @@
 export { setBackGround, setUnsplashAPIKey, getUnsplashAPIKey, hasUnsplashAPIKey }
 
-// API keys are intentionally kept in the ignored, machine-local data.js file.
-// A fresh clone may not have one, so keep the dashboard usable without it.
-let unSplashAPI = ''
-try {
-    ({ unSplashAPI } = await import('./data.js'))
-} catch (error) {
-    if (error?.code !== 'ERR_MODULE_NOT_FOUND' && error?.name !== 'TypeError') {
-        console.warn('Unsplash configuration is unavailable; using the default background.', error)
-    }
-}
-unSplashAPI = localStorage.getItem('unsplash-api-key') ?? unSplashAPI
+let unSplashAPI = localStorage.getItem('unsplash-api-key') || ''
 
 function setUnsplashAPIKey(value) {
     unSplashAPI = value.trim()
