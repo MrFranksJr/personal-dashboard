@@ -21,6 +21,18 @@ const localBackgroundManifestUrl = './images/backgrounds/manifest.json'
 
 //////////////////////set background of Body////////////////////////
 async function setBackGround() {
+    if (getBackgroundSource() === 'local') {
+        try {
+            const localBackground = await getRandomLocalBackground()
+            backGroundUrl = localBackground.url
+            document.body.style.backgroundImage = `url('${backGroundUrl}')`
+            document.getElementById('author').textContent = formatLocalBackgroundDetails(localBackground)
+        } catch (error) {
+            showBackgroundUnavailable(error)
+        }
+        return
+    }
+
     try {
         backGroundUrl = await onloadFetchBg()
         document.body.style.backgroundImage = `url('${backGroundUrl}')`
@@ -33,11 +45,26 @@ async function setBackGround() {
             document.body.style.backgroundImage = `url('${backGroundUrl}')`
             document.getElementById('author').textContent = formatLocalBackgroundDetails(localBackground)
         } catch (localError) {
-            console.warn('Could not load a local background.', localError)
-            document.body.style.backgroundImage = 'linear-gradient(135deg, #16324f, #2f6690, #3a7d8c)'
-            document.getElementById('author').textContent = 'Add local photos in images/backgrounds or an API key in settings.'
+            showBackgroundUnavailable(localError)
         }
     }
+}
+
+function getBackgroundSource() {
+    const savedSource = localStorage.getItem('background-source')
+    if (!savedSource) return 'unsplash'
+
+    try {
+        return JSON.parse(savedSource)
+    } catch {
+        return savedSource
+    }
+}
+
+function showBackgroundUnavailable(error) {
+    console.warn('Could not load a local background.', error)
+    document.body.style.backgroundImage = 'linear-gradient(135deg, #16324f, #2f6690, #3a7d8c)'
+    document.getElementById('author').textContent = 'Add photos to your local collection in images/backgrounds.'
 }
 
 async function getRandomLocalBackground() {

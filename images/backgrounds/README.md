@@ -1,7 +1,8 @@
 # Local background photos
 
 Add your background image files to this folder and add an entry for each photo in `manifest.json`.
-The dashboard chooses one listed image at random when Unsplash cannot provide a background.
+The dashboard chooses one listed image at random when the local photo collection is selected,
+or uses one as a fallback when Unsplash cannot provide a background.
 
 Example `manifest.json`:
 

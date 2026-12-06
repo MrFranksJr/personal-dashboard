@@ -42,9 +42,10 @@ Unsplash backgrounds and OpenWeather weather require personal API keys. On
 first launch, the dashboard offers to enter them in a setup dialog. You can
 continue without keys and add them later from **Settings → Manage API keys**.
 Keys are saved in that browser profile's local storage; they are not committed
-to the repository. Without them, the dashboard still works with a plain
-background and a weather-unavailable message. CoinGecko data is fetched
-separately and does not need a key.
+to the repository. In **Settings**, choose either Unsplash backgrounds or your
+local photo collection. When Unsplash is selected but unavailable, the
+dashboard falls back to a random photo from `images/backgrounds`. CoinGecko
+data is fetched separately and does not need a key.
 
 Here are some of the subjects we discussed in the chapter
 <p align="center">

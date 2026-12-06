@@ -82,7 +82,8 @@ function handleSaveSettings() {
     const settings = {
         'crypto-assets': $('#crypto-list').val(),
         'vs_currency': document.getElementById('currency-list').value,
-        'units': document.getElementById('measurement-list').value
+        'units': document.getElementById('measurement-list').value,
+        'background-source': document.getElementById('background-source').value
     }
 
     Object.entries(settings).forEach(([key, value]) => {
@@ -90,6 +91,7 @@ function handleSaveSettings() {
     })
     localStorage.setItem('quit-date', document.getElementById('quit-date').value)
 
+    setBackGround()
     fetchCrypto(JSON.parse(localStorage.getItem('crypto-assets')), JSON.parse(localStorage.getItem('vs_currency')))
     renderSmokeFreeMessage()
     navigator.geolocation.getCurrentPosition(fetchWeather, geoError, locationOptions)

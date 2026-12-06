@@ -4,6 +4,17 @@ import {defaultCoins} from "./coins.js"
 
 export { setupMemory }
 
+function getSavedBackgroundSource() {
+    const savedSource = localStorage.getItem('background-source')
+    if (!savedSource) return 'unsplash'
+
+    try {
+        return JSON.parse(savedSource)
+    } catch {
+        return savedSource
+    }
+}
+
 function setupMemory() {
     loadCachedWeather()
     const lastTime = localStorage.getItem('last-weather-time')
@@ -19,6 +30,7 @@ function setupMemory() {
         document.getElementById('quit-date').value = localStorage.getItem('quit-date') || ''
         document.getElementById('currency-list').value = JSON.parse(localStorage.getItem('vs_currency'))
         document.getElementById('measurement-list').value = JSON.parse(localStorage.getItem('units'))
+        document.getElementById('background-source').value = getSavedBackgroundSource()
     } else {
          //load default coins
          localStorage.setItem('crypto-assets', JSON.stringify(defaultCoins))
@@ -30,6 +42,7 @@ function setupMemory() {
          //set dropdown values
          document.getElementById('currency-list').value = JSON.parse(localStorage.getItem('vs_currency'))
          document.getElementById('measurement-list').value = JSON.parse(localStorage.getItem('units'))
+         document.getElementById('background-source').value = getSavedBackgroundSource()
          jQuery(function($) {
             $(".chosen-select").val('btc').trigger("chosen:updated");
           })
